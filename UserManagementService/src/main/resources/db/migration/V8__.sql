@@ -1,0 +1,7 @@
+ALTER TABLE users
+    ADD username VARCHAR(255);
+
+ALTER TABLE users
+    ALTER COLUMN username SET NOT NULL;
+
+DROP SEQUENCE users_id_seq CASCADE;

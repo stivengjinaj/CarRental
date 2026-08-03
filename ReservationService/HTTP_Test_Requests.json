@@ -1,0 +1,450 @@
+{
+	"info": {
+		"_postman_id": "f23c40f5-1615-47cc-8a0a-d6b4e991d7f8",
+		"name": "Rent car service test",
+		"description": "# ⛓️ Get started here\n\nPostman allows you to test your APIs using simple Javascript code. You can evaluate your response body, headers, cookies, and more using the [ChaiJS BDD](https://www.chaijs.com/api/bdd/) syntax.\n\nThis template guides you through the process of setting up an integration test to ensure that all individual components of an API function together seamlessly.\n\nThe API under test in this collection includes three endpoints for registering and receiving a token, accessing your unique generated name, and unregistering a token:\n\n- POST `/register`\n- POST `/unregister`\n- GET `/my-name`\n    \n\nBy setting up requests in the order of the operation, we can test the flow of data to and from the endpoints and ensure they work together as expected. We also verify that the data persists between requests on the back end.\n\n## 🔖 **How to use this template**\n\n**Step 1:** Check out the requests' documentation to learn more about -\n\n- what each request is meant to do.\n- the tests we've added against each one.\n    \n\n**Step 2:** Run this collection by clicking on \"Run\".\n\n<img src=\"https://content.pstmn.io/84019b0f-69c8-4c5f-98b9-2c90a6f9a0b1/Y29sbGVjdGlvbi1ydW5uZXItYnV0dG9uLmpwZWc=\" alt=\"\" height=\"103\" width=\"266\">\n\n**Step 3:** To customize this template, replace the request URLs with your API endpoints and add or edit the tests if needed.\n\n## ℹ️ Resources\n\n[Scripting in Postman](https://learning.postman.com/docs/writing-scripts/intro-to-scripts/)\n\n[Test script examples](https://learning.postman.com/docs/writing-scripts/script-references/test-examples/)\n\n[Postman Sandbox API reference](https://learning.postman.com/docs/sending-requests/grpc/postman-sandbox-api/#writing-assertions)\n\n[Using the Collection Runner](https://learning.postman.com/docs/collections/running-collections/intro-to-collection-runs/)",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "33934627"
+	},
+	"item": [
+		{
+			"name": "Car Model",
+			"item": [
+				{
+					"name": "create car model",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {\r",
+									"    const jsonData = pm.response.json();\r",
+									"    pm.environment.set(\"carModelId\", jsonData.id); \r",
+									"}\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"const timestamp = Date.now();\r",
+									"\r",
+									"pm.environment.set(\"carModelText\", `CarModel${timestamp}`);"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"brand\": \"Toyota\",\r\n    \"model\": \"{{carModelText}}\",\r\n    \"modelYear\": 2020,\r\n    \"segment\": \"SUV\",\r\n    \"numDoors\": 4,\r\n    \"seatingCapacity\": 4,\r\n    \"luggageCapacity\": 40,\r\n    \"category\": \"Good\",\r\n    \"engineType\": \"PETROL\",\r\n    \"transmissionType\": \"MANUAL\",\r\n    \"drivetrain\": \"FWD\",\r\n    \"motorDisplacement\":20,\r\n    \"airConditioning\": true,\r\n    \"infotainmentOptions\": [\"1\", \"2\"],\r\n    \"safetyFeatures\": [\"1s\", \"2s\"],\r\n    \"rentalPricePerDay\": 20.5\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/models/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"models",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get a car",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/models/{{carModelId}}/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"models",
+								"{{carModelId}}",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get all car models",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/models/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"models",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "update car model",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"brand\": \"Lexus\",\r\n    \"model\": \"Good\",\r\n    \"modelYear\": 2020,\r\n    \"segment\": \"SUV\",\r\n    \"numDoors\": 4,\r\n    \"seatingCapacity\": 4,\r\n    \"luggageCapacity\": 40,\r\n    \"category\": \"Good\",\r\n    \"engineType\": \"PETROL\",\r\n    \"transmissionType\": \"MANUAL\",\r\n    \"drivetrain\": \"FWD\",\r\n    \"motorDisplacement\":20,\r\n    \"airConditioning\": true,\r\n    \"infotainmentOptions\": [\"1\", \"2\"],\r\n    \"safetyFeatures\": [\"1s\", \"2s\"],\r\n    \"rentalPricePerDay\": 20.5\r\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/models/{{carModelId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"models",
+								"{{carModelId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "delete car model",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"brand\": \"Lexus\",\r\n    \"model\": \"Good\",\r\n    \"modelYear\": 2020,\r\n    \"segment\": \"SUV\",\r\n    \"numDoors\": 4,\r\n    \"seatingCapacity\": 4,\r\n    \"luggageCapacity\": 40,\r\n    \"category\": \"Good\",\r\n    \"engineType\": \"PETROL\",\r\n    \"transmissionType\": \"MANUAL\",\r\n    \"drivetrain\": \"FWD\",\r\n    \"motorDisplacement\":20,\r\n    \"airConditioning\": true,\r\n    \"infotainmentOptions\": [\"1\", \"2\"],\r\n    \"safetyFeatures\": [\"1s\", \"2s\"],\r\n    \"rentalPricePerDay\": 20.5\r\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/models/{{carModelId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"models",
+								"{{carModelId}}"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Vehicle",
+			"item": [
+				{
+					"name": "create vehicle",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const jsonData = pm.response.json();\r",
+									"pm.collectionVariables.set(\"carVehicleId\", jsonData.id); "
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"const timestamp = Date.now();\r",
+									"\r",
+									"pm.environment.set(\"licensePlateText\", `License Plate ${timestamp}`);\r",
+									"pm.environment.set(\"vinText\", `vin${timestamp}`);"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"licensePlate\": \"{{licensePlateText}}\",\r\n    \"vin\": \"{{vinText}}\",\r\n    \"modelId\": {{carModelId}}\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/vehicles",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"vehicles"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "create vehicle note",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const jsonData = pm.response.json();\r",
+									"pm.variables.set(\"carBrand\", jsonData.brand); "
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"content\": \"Good\",\r\n    \"author\": \"1212121211\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/vehicles/{{carVehicleId}}/notes",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"vehicles",
+								"{{carVehicleId}}",
+								"notes"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get a vehicle notes",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/vehicles/{{carVehicleId}}/notes",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"vehicles",
+								"{{carVehicleId}}",
+								"notes"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get a vehicle",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/vehicles/{{carVehicleId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"vehicles",
+								"{{carVehicleId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "update vehicle",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"licensePlate\": \"FF112\",\r\n    \"vin\": \"1212121211\",\r\n    \"modelId\": 1,\r\n    \"status\": \"RENTED\"\r\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/vehicles/{{carVehicleId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"vehicles",
+								"{{carVehicleId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "delete vehicle",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"brand\": \"Lexus\",\r\n    \"model\": \"Good\",\r\n    \"modelYear\": 2020,\r\n    \"segment\": \"SUV\",\r\n    \"numDoors\": 4,\r\n    \"seatingCapacity\": 4,\r\n    \"luggageCapacity\": 40,\r\n    \"category\": \"Good\",\r\n    \"engineType\": \"PETROL\",\r\n    \"transmissionType\": \"MANUAL\",\r\n    \"drivetrain\": \"FWD\",\r\n    \"motorDisplacement\":20,\r\n    \"airConditioning\": true,\r\n    \"infotainmentOptions\": [\"1\", \"2\"],\r\n    \"safetyFeatures\": [\"1s\", \"2s\"],\r\n    \"rentalPricePerDay\": 20.5\r\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/vehicles/{{carVehicleId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"vehicles",
+								"{{carVehicleId}}"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "token",
+			"value": ""
+		},
+		{
+			"key": "baseUrl",
+			"value": "localhost:8080"
+		},
+		{
+			"key": "carModelId",
+			"value": "0",
+			"type": "string"
+		},
+		{
+			"key": "carVehicleId",
+			"value": "0",
+			"type": "string"
+		},
+		{
+			"key": "carModelText",
+			"value": "test",
+			"type": "string"
+		},
+		{
+			"key": "licensePlateText",
+			"value": "test",
+			"type": "string"
+		},
+		{
+			"key": "vinText",
+			"value": "test",
+			"type": "string"
+		}
+	]
+}

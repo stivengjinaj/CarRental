@@ -1,0 +1,11 @@
+ALTER TABLE trip
+    ADD latitude DOUBLE PRECISION;
+
+ALTER TABLE trip
+    ADD longitude DOUBLE PRECISION;
+
+ALTER TABLE trip
+    ALTER COLUMN latitude SET NOT NULL;
+
+ALTER TABLE trip
+    ALTER COLUMN longitude SET NOT NULL;

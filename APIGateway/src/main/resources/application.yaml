@@ -1,0 +1,123 @@
+spring:
+  application:
+    name: APIGateway
+
+
+  security:
+    oauth2:
+      client:
+        registration:
+          keycloak:
+            provider: keycloak
+            client-id: gateway-client
+            client-secret: YJ11h9gfnBmKllOk8W29OAnHwW93Ok5u
+            authorization-grant-type: authorization_code
+            redirect-uri: http://localhost:8084/login/oauth2/code/gateway-client
+            scope:
+              - openid
+              - profile
+        provider:
+          keycloak:
+            issuer-uri: ${IAM_URL}
+            user-name-attribute: preferred_username
+  cloud:
+    gateway:
+      mvc:
+        routes:
+          - id: users
+            uri: ${USERS_URL}
+            predicates:
+              - Path=/api/v1/users/**
+            filters:
+              - RewritePath=/api/v1/users/(?<segment>.*), /api/v1/users/${segment}
+              - TokenRelay=
+              - SetResponseHeader=Route-Matched, users
+          - id: ui
+            uri: ${UI_URL}
+            predicates:
+              - Path=/ui/**
+            filters:
+              - RewritePath=/ui/(?<segment>.*), /ui/${segment}
+              - AddRequestHeader=X-Debug, true
+              - SetResponseHeader=Route-Matched, ui
+          - id: models
+            uri: ${RESERVATION_URL}
+            predicates:
+              - Path=/api/v1/models/**
+            filters:
+              - RewritePath=/api/v1/models/(?<segment>.*), /api/v1/models/${segment}
+              - TokenRelay=
+              - SetResponseHeader=Route-Matched, models
+          - id: vehicles
+            uri: ${RESERVATION_URL}
+            predicates:
+              - Path=/api/v1/vehicles/**
+            filters:
+              - RewritePath=/api/v1/vehicles/(?<segment>.*), /api/v1/vehicles/${segment}
+              - TokenRelay=
+              - SetResponseHeader=Route-Matched, vehicles
+          - id: reservations
+            uri: ${RESERVATION_URL}
+            predicates:
+              - Path=/api/v1/reservations/**
+            filters:
+              - RewritePath=/api/v1/reservations/(?<segment>.*), /api/v1/reservations/${segment}
+              - TokenRelay=
+              - SetResponseHeader=Route-Matched, reservations
+          - id: reservations_payment
+            uri: ${RESERVATION_URL}
+            predicates:
+              - Path=/api/v1/reservations/**
+            filters:
+              - RewritePath=/api/v1/reservations/(?<segment>.*), /api/v1/reservations/${segment}
+              - TokenRelay=
+              - SetResponseHeader=Route-Matched, reservations_payment
+          - id: maintenances
+            uri: ${RESERVATION_URL}
+            predicates:
+              - Path=/api/v1/vehicles/{vehicleId}/maintenances/**
+            filters:
+              - RewritePath=/api/v1/vehicles/(?<segment>.*), /api/v1/vehicles/${segment}
+              - TokenRelay=
+              - SetResponseHeader=Route-Matched, maintenances
+          - id: delete_maintenance
+            uri: ${RESERVATION_URL}
+            predicates:
+              - Path=/api/v1/maintenances/**
+            filters:
+              - RewritePath=/api/v1/maintenances/(?<segment>.*), /api/v1/maintenances/${segment}
+              - TokenRelay=
+              - SetResponseHeader=Route-Matched, delete_maintenance
+          - id: notes
+            uri: ${RESERVATION_URL}
+            predicates:
+              - Path=/api/v1/vehicles/{vehicleId}/notes/**
+            filters:
+              - RewritePath=/api/v1/vehicles/(?<segment>.*), /api/v1/vehicles/${segment}
+              - TokenRelay=
+              - SetResponseHeader=Route-Matched, notes
+
+server:
+  port: 8084
+
+#UI_URL: "http://localhost:4173"
+UI_URL: "http://localhost:8081/ui/"
+USERS_URL: "http://localhost:8080"
+RESERVATION_URL: "http://localhost:8081"
+PAYMENT_URL: "http://localhost:8082"
+IAM_URL: "http://localhost:9094/realms/car-rental-system"
+
+
+
+management:
+  influx:
+    metrics:
+      export:
+        enabled: true
+        uri: http://influxdb:8086
+        db: springmetrics
+        step: 10s
+
+logging:
+  file:
+    name: logs/app.log
